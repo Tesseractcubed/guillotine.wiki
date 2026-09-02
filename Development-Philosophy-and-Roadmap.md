@@ -1,0 +1,14 @@
+Guillotine fundamentally is meant to be a graph based board game tool, mostly as a logical tool. Additional goals include graphics creation and user interfaces, with longer goals for cross platform usage in specific applications (like the game Diplomacy).
+
+What does all that mean?
+
+Graph based relates to graph theory, and specifically adjacencies and nodes. The core idea of an adjacency matrix and a list of nodes is the core of the data storage philosophy for this project; as opposed to JSON data that is compiled into a large object, we instead store the large object. Some benefits are easier direct editing, the parsing of the large object once as opposed to being compiled, and other fringe benefits. Downsides are numerous, but I (Tesseractcubed) am stubborn... so yeah.
+
+Implementation details: Looking at using python (because it's capable, has decent external libraries, and has most problems solved enough to apply conveniently). Further phases will probably need to use some operating specific code. Overall the priority is stability, consistency, and learning better coding practices. Performance shouldn't be an issue, unless someone decides to write a set of crazy add ons (Mainly thinking fog of war diplomacy with this).
+
+A brief set of goals:
+- Part 1: Set up file creation, reading, updating, and deletion tools. Mostly generating the lists, matrix, keys, and other associated information for consistent file formatting and parsing across applications. Developing standards for this.
+- Part 2: Graphics generation and processing tools. Main methods here are to store graphical data and directly edit and present those edits from a base map. Considering using SVG graphics that are then directly edited with code, and then converting this edited SVG to a .png or other exportable file with GIMP from a system call. Graphics data is stored using a similar method, as each node and adjacency can support data relating to graphics at that element.
+- Part 3: Integration with use cases, and building modules to support specific graph based games (diplomacy, ticket to ride, pandemic, catan, and several others).
+
+Technical intent: Data is intended to be stored as a list inside of the adjacency matrix and node list, effectively increasing the dimension of the objects by one. As data elements can layer in additional depths, the adjacency matrix and node list mainly form the identification of what the data affects as the first dimensions of accessing data, as opposed to being locations with easily retrievable data. The intended solution for this is to add in a key of how the program should access the data block at each location, and then how to parse it. Some benefits of this are that multiple matrices and lists can be colocated or split to combine or separate data based on purpose and application; as an example, graphics can be stored in a separate matrix and list than game logic.
